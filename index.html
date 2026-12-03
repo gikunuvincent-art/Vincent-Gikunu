@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinnie | personal website</title>
+
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing:border-box;
+    }
+    :root {
+        --bg:#0b0b13;
+        --card: #151522;
+        --text: #ffffff;
+        --muted: #aaaabd;
+        --purple: #a78bfa;
+        --blue: #38bdf8;
+
+    }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s;
+}
+
+/* NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    position: sticky;
+    top: 0; 
+    background: var(--bg);
+    z-index: 100;
+    border-bottom: 1px solid #8882;
+}
+
+.logo {
+    font-style: 28px;
+    font-weight: bold;
+    color: var(--purple);
+    letter-spacing: 2px;
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--purple);
+}
+
+#themeBtn {
+    background: var(--card);
+    color: var(--text);
+    border:1px solid var(--purple);
+    padding: 8px 13px;
+    border-radius: 20px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 70px 10%;
+    background:radial-gradient(circle at 85% 40%, #8b5cf622, transparent 35%);
+}
+
+.hero-content  {
+    max-width: 600px;
+    animation: slideIn Is;  
+}  .tag {
+       color: var (--purple);
+       letter-spacing: 3px;
+       font-size: 13px;
+       margin-bottom:20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 70px);
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: clamp(23px, 4vw, 34px);
+    color: var(--purple);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 25px;
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+    box-shadow: 0 0 15px #8b5cf655;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #8b5cfb;
+}
+/* GENERAL SECTIONS */
+
+section {
+    padding: 85px 10%;
+}
+
+.section-title {
+    text-align: centor;
+    font-size:34px;
+    color:var(--purple);
+    margin-bottom: 35px;
+}
+.about {
+    text-align:center;
+}
+
+.about p {
+    max-width: 750px;
+    margin:auto;
+    color: var(--muted);
+    line-height: 2;
+}
+
+/* SKILLS */
+
+.skills-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap:22px
+}
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+    box-shadow:0 0 20px #8b5cfb33;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* PROJECTS */
+
+.project-number{
+    color: var(--blue);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+/* CONTACT */
+
+.contact {
+    text-align: center;
+}
+,contact p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+.social {
+    display: flex;
+    justify-content: center;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-top: 30px
+}
+
+.socials a {
+    color: var(--purple);
+    text-decoration:none;
+    padding:12px 18px;
+    border: 1px solid var(--purple);
+    border-radius:8px;
+    transition: 0.3s;
+}
+
+.socials a:hover {
+    background: var(--purple);
+    color: white;
+}
+
+/*FOOTER*/
+
+footer {
+    text-align: center;
+    padding: 28px;
+    border-top: 1px solid #8882;
+    color: var(--muted);
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0);}
+    50% { transform: translateY(-15px);}
+}
+
+@keyframes slidein {
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    capacity: 0;
+    transform: translateY(30px);
+    transition:0.8s ease;
+}
+
+.reveal.show {
+    capacity: 1;
+    transform: translateY(0);
+}
+
+/*MOBILE*/
+@media (max-width: 700px) {
+    header {
+        flex-direction: coloumn;
+        gap: 18px
+}
+nav {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    font-size: 12px;
+}
+
+.hero {
+    flex-direction: coloumn_reverse;
+    text-align: center;
+    padding: 65px 7%
+}
+
+.profile {
+    width: 190px;
+    height: 190px;
+    min-width: 190px;
+    font-size: 75px;
+}
+
+section{
+    padding: 65px 7%;
+}
+}
+</style>
+</head>
+</body>
+<!--NAVIGATION -->
+
+<header>
+    <div class="logo">VINNIE.</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+
+        <BUTTON id="themeBtn" onclick="toggletheme()">
+
+        </BUTTON>
+
+        <audio id="bgMusic" src="m"loop preload="none"></audio>
+        <button id="musicBtn" type="button" onclick="toggleMusic()">
+            
+        </BUTTON>
+    </721f253b-938b-4b77-a...>
+    </header>
+
+    <!--HOME-->
+
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+            <h1>Hola, am Vinnie</h1>
+            <h2>Future software god.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+            <a href="#projects" class="btn">explore my Work</a>
+        </div>
+        <div class="profile">
+        
+        </div>
+        </div>
+
+        <!--About-->
+        <section id="about" class="about reveal">
+            <h2 class="section-title">About Me</h2>
+            <p>MY name is vinnie 20 years young. Just trying my best flowwing with tech advancement and embrasing technology.Again am just a living proove that rising from the darkest streets is not a limitation in embrasing Tech.This is my personal digital space
+
+            </p>
+        </section>
+
+        <!--skills-->
+        <section id="skills" class="skills reveal">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="card">
+                    <h3>HTML</h3>
+                    <p>enjoying Tech advancement.</p>
+                </div>
+                <div class="card">
+                    <h3>CSS</h3>
+                    <p>enjoying Tech advancement.</p>
+                </div>
+                <div class="card">
+                    <h3>Javascript</h3>
+                    <p>enjoying Tech advancement.</p>
+                </div>
+                </div> 
+                    <h3>problem solving</h3>
+                    <p></p>
+            </div>
+        </div>
+        </section>
+        <!--Projects-->
+        <section id="projects" class="reveal">
+            <h2 class="section-title"></h2>
+            <div class="projects-grid">
+
+            <div class=""card>
+                <div class="project-number">PROJECT 01</div>
+                <h3>My personal website</h3>
+                <p>My first personal website</p>
+                </div>
+                <div class=""card>
+                </div class="project-number">PROJECT 02</div>
+                <h3>coming soon</h3>
+                <p>Family project</p>
+                </div>
+                <div class="card">
+                <div class="project-number">PROJECT 03</div>
+                <h3>coming soon</h3>
+                <p>More crazy idea will appear here</p>
+                </div>
+            </div>
+        </section>
+
+        <!--CONTACT-->
+
+        <Section id="contact" class="contact reveal">
+            <h2 class="section-title">Lets link</h2>
+            </p>
+            <!--CORRECT (Single instance per platform)-->
+            <div class="socials">
+
+                <!--https://www.instagram.com/vinniewillmakeit?gwpx=bnkzNjBwc2tnZHVv-->
+                <a href="https://instagram.com/vinniewillmakeit"target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://wa.me/254743830453"target="_blank"rel="noopener noreferrer">WhatsApp</a>
+                <a href="#" target="_blank">GitHub</a>
+            </div>
+
+            </Section>
+
+            <footer>
+                ruh or nafs
+            </footer>
+            <script>
+                //DARK AND LIGHT MODE
+
+                function toggleTheme(){
+                    document.body.classiclist.toggle("light");
+
+                    const button = document.getELementById("themeBtn");
+
+                    button.textContent=
+                    document.body.classiclist.contains("lighht")
+
+                }
+                //SCROLL ANIMATIONS
+                const observer = new IntersectionObserver((entries))=>{
+                    entries. forEach(entry=>{
+                        if (entry.isIntersecting){entry.target.classlist.add("show");
+                    
+                        }
+                    });
+                }, {threshold: 0.15});
+                document. queryselectAll(".reveal"). for each(element => {
+                    observer .observer(element);
+                
+                });
+            </script>
+            </body>
+            </html>
+
+
